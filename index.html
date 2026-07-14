@@ -1,92 +1,47 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💝 Um presente para você</title>
-
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um presente para você</title>
 <style>
-body{
-    margin:0;
-    background:#0b0b12;
-    color:white;
-    font-family:Arial,sans-serif;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    text-align:center;
-}
-
-.card{
-    background:#181824;
-    padding:35px;
-    border-radius:20px;
-    width:90%;
-    max-width:420px;
-    box-shadow:0 0 30px rgba(255,255,255,.08);
-}
-
-h1{
-    color:#ffd369;
-}
-
-p{
-    line-height:1.7;
-    font-size:18px;
-}
-
-a{
-    display:inline-block;
-    margin-top:25px;
-    background:#ffd369;
-    color:#111;
-    padding:15px 35px;
-    border-radius:40px;
-    text-decoration:none;
-    font-weight:bold;
-    transition:.3s;
-}
-
-a:hover{
-    transform:scale(1.05);
-}
-
-footer{
-    margin-top:25px;
-    color:#999;
-    font-size:14px;
-}
-</style>
-
-</head>
-<body>
-
+body{margin:0;font-family:Arial,sans-serif;background:#090b14;color:#fff;overflow:hidden}
+.stars{position:fixed;inset:0;background:
+radial-gradient(#fff 1px,transparent 1px) 0 0/40px 40px,
+radial-gradient(#ffffff88 1px,transparent 1px) 20px 20px/60px 60px;}
+.card{position:relative;z-index:2;max-width:700px;margin:6vh auto;padding:30px;background:#111827dd;border-radius:20px;text-align:center}
+button,a{background:#d4af37;color:#111;padding:14px 24px;border-radius:30px;text-decoration:none;border:none;font-weight:bold}
+#content{display:none}
+.type{min-height:120px;white-space:pre-wrap}
+.small{color:#ccc}
+</style></head>
+<body><div class="stars"></div>
 <div class="card">
-
+<div id="intro">
 <h1>💝 Um presente para você</h1>
-
-<p>
-Algumas histórias ficam para sempre...<br><br>
-
-Assim como você ficou no meu coração.
-</p>
-
-<p>
-Preparei este pequeno presente com muito carinho.
-Espero que cada página faça você sorrir. ❤️
-</p>
-
-<a href="https://drive.google.com/file/d/1rmVvq6Jbr7_CBpRbO8ZPdogaaPpggHOj/view?usp=drivesdk" target="_blank">
-🎁 Abrir meu presente
-</a>
-
-<footer>
-Com amor,<br>
-Welliton ❤️
-</footer>
-
+<p>Antes de abrir este presente, quero que saiba que ele foi preparado com muito carinho.</p>
+<button onclick="start()">Começar</button>
 </div>
+<div id="content">
+<h2>Para alguém muito especial ❤️</h2>
+<div id="text" class="type"></div>
+<p id="count"></p>
+<p><a target="_blank" href="https://drive.google.com/file/d/1rmVvq6Jbr7_CBpRbO8ZPdogaaPpggHOj/view?usp=drivesdk">🎁 Abrir meu presente</a></p>
+<p class="small">Com amor,<br><b>Welliton ❤️</b></p>
+<img id="qr" alt="QR Code" width="180">
+</div></div>
+<script>
+const msg=`Algumas histórias ficam para sempre...
+Assim como você ficou no meu coração.
 
-</body>
-</html>
+Espero que cada página deste presente faça você sorrir e lembre o quanto você é especial para mim.`;
+function start(){
+intro.style.display='none';content.style.display='block';
+let i=0;let t=document.getElementById('text');
+let iv=setInterval(()=>{t.textContent+=msg[i++]||'';if(i>msg.length)clearInterval(iv)},25);
+}
+const startDate=new Date('2025-03-30T00:00:00');
+function upd(){
+let d=Math.floor((Date.now()-startDate)/86400000);
+count.textContent="Já se passaram "+d+" dias desde 30 de março de 2025 ❤️";
+}
+upd();
+qr.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent("https://souzawelliton96-hue.github.io/Sobrenatural/");
+</script></body></html>
